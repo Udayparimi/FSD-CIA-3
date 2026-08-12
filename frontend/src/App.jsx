@@ -2,10 +2,8 @@ import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  // holds the list of projects
   const [projects, setProjects] = useState([]);
 
-  // holds the form input values
   const [studentName, setStudentName] = useState("");
   const [registrationNumber, setRegistrationNumber] = useState("");
   const [projectTitle, setProjectTitle] = useState("");
@@ -13,8 +11,7 @@ function App() {
   const [guideName, setGuideName] = useState("");
   const [projectStatus, setProjectStatus] = useState("proposed");
   const [submissionDate, setSubmissionDate] = useState("");
-
-  // load all projects when the page opens
+  
   useEffect(() => {
     fetchProjects();
   }, []);
@@ -25,7 +22,7 @@ function App() {
       .then((data) => setProjects(data));
   };
 
-  // when the form is submitted, add a new project
+ 
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -46,8 +43,7 @@ function App() {
     })
       .then((res) => res.json())
       .then(() => {
-        fetchProjects(); // refresh the list
-        // clear the form
+        fetchProjects(); 
         setStudentName("");
         setRegistrationNumber("");
         setProjectTitle("");
@@ -58,7 +54,6 @@ function App() {
       });
   };
 
-  // change the status of a project
   const handleStatusChange = (id, newStatus) => {
     fetch(`http://localhost:5000/projects/${id}`, {
       method: "PUT",
@@ -67,7 +62,7 @@ function App() {
     }).then(() => fetchProjects());
   };
 
-  // delete a project
+ 
   const handleDelete = (id) => {
     fetch(`http://localhost:5000/projects/${id}`, {
       method: "DELETE",
