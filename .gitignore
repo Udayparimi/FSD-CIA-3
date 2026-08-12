@@ -1,0 +1,37 @@
+# Node.js dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime files
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+coverage/
+
+# Editor directories and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Frontend frameworks
+.next/
+.parcel-cache/
+.cache/
+
+# Misc
+.turbo/
+.pnp.*
+
+# Ignore backend and frontend node_modules explicitly (optional)
+/backend/node_modules/
+/frontend/node_modules/
