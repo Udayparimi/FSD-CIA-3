@@ -1,6 +1,6 @@
-# Project Tracker (Simple MERN App)
+# Student Project Tracker
 
-A very simple MERN app to track student projects.
+Manage project proposals, status changes and submission deadlines with React, Express and MongoDB.
 
 ## Folders
 
@@ -10,8 +10,7 @@ project-tracker/
 │   ├── server.js       <- all backend code (Express + MongoDB)
 │   └── package.json
 └── frontend/
-    ├── public/
-    │   └── index.html
+    ├── index.html
     ├── src/
     │   ├── index.jsx    <- starts the React app
     │   ├── App.jsx      <- form + project list (all UI code)
@@ -27,7 +26,7 @@ Make sure MongoDB is installed and running on your computer (`mongod`).
 ### 2. Run the backend
 ```
 cd backend
-npm install
+npm ci
 node server.js
 ```
 Starts the server at http://localhost:5000
@@ -36,10 +35,10 @@ Starts the server at http://localhost:5000
 Open a new terminal:
 ```
 cd frontend
-npm install
+npm ci
 npm start
 ```
-Opens the app at http://localhost:3000
+Open the app at http://localhost:3000
 
 ## What it does
 
@@ -57,3 +56,11 @@ Do not expose this API through a public tunnel. An origin check does not authent
 ## Interface notes
 
 Choose a stage to filter the schedule, which sorts submissions by date. Status text accompanies the color markers. The CSS and status markers are original.
+
+## Private operator mode
+
+This project is for one trusted operator. Local development is loopback-only and uses demo data. Never expose development servers to the network.
+
+For a private installation use Node 24 and set NODE_ENV=production, SITE_ORIGIN (exact HTTPS origin without a trailing slash), MONGO_URI (dedicated storage) and OPERATOR_KEY (at least 32 random URL-safe characters) at runtime on the backend. Keep secrets out of client builds, source control, logs and screenshots.
+
+Require authentication at an HTTPS reverse proxy on the same host for every page and API. Replace any incoming X-Operator-Key with the server-side key after authenticating, send Host 127.0.0.1 to Express and preserve Origin. Disable caching and keep the backend on loopback. Serve frontend/dist and forward /projects to Express. Use Node 24 with npm ci and npm run build in frontend. Verify denied and authorized access before loading records.

@@ -1,3 +1,4 @@
+const apiOrigin = import.meta.env.PROD ? "" : "http://127.0.0.1:5000";
 import React, { useState, useEffect } from "react";
 import "./App.css";
 
@@ -39,7 +40,7 @@ function App() {
   }, []);
 
   const fetchProjects = () => {
-    request("http://localhost:5000/projects")
+    request(apiOrigin + "/projects")
       .then((res) => res.json())
       .then((data) => setProjects(data)).catch(reportFailure).finally(() => setLoading(false));
   };
@@ -58,7 +59,7 @@ function App() {
       submissionDate,
     };
 
-    request("http://localhost:5000/projects", {
+    request(apiOrigin + "/projects", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newProject),
@@ -77,7 +78,7 @@ function App() {
   };
 
   const handleStatusChange = (id, newStatus) => {
-    request(`http://localhost:5000/projects/${id}`, {
+    request(`${apiOrigin}/projects/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ projectStatus: newStatus }),
@@ -87,7 +88,7 @@ function App() {
  
   const handleDelete = (id) => {
     if (!window.confirm("Delete this project permanently?")) return;
-    request(`http://localhost:5000/projects/${id}`, {
+    request(`${apiOrigin}/projects/${id}`, {
       method: "DELETE",
     }).then(() => fetchProjects()).catch(reportFailure);
   };
