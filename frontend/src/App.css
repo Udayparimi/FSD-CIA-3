@@ -17,3 +17,29 @@ button:hover { filter:brightness(.9) }
 table { width:100%; white-space:nowrap; border-collapse:collapse; background:white; border:0 }
 td,th { text-align:left; padding:14px; border:0; border-top:1px solid #e5eaf0 }
 th { font-size:13px; background:#e9eef6; color:#475971 }
+
+header {background:#172c42;position:relative;padding:28px 30px;border-radius:14px}
+.composer summary{list-style:none;color:white;background:#15635e;padding:11px 18px;cursor:pointer;display:inline-block;border-radius:9px;font-weight:600}
+.composer{margin-top:16px}
+.stages{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stages button{display:flex;align-items:center;gap:10px;flex:1;color:#304661;background:white;border:1px solid #dae3ec;text-transform:capitalize;min-width:140px}
+.stages b{margin-left:auto;font-size:18px}
+.stages button[aria-pressed=true]{border-color:#16645f;background:#e1f4ee}
+.stages i{width:10px;height:10px;border-radius:50%;background:#828dac}
+.stages i.ongoing{background:#a75d17}.stages i.completed{background:#16705e}
+.records select{background:#edf0f6;color:#394b66;border:0;border-radius:22px;padding:7px 10px}
+.ongoing select{color:#813e09;background:#fff0d8}.completed select{color:#09584c;background:#d4f6ef}
+td:nth-child(3){font-weight:650;color:#152d49}
+@media(min-width:920px){
+.App{position:relative}
+.composer summary{position:absolute;top:95px;right:90px;color:#11382e;background:#a2e0d1}
+}
+@media(max-width:1000px){
+.records table,.records tbody,.records tr,.records td{display:block;white-space:normal}
+.records thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.records tr{border-top:2px solid #e1e8f0;padding:14px 18px}
+.records td{border:0;display:flex;justify-content:space-between;text-align:right;gap:12px;padding:6px 0;overflow-wrap:anywhere;align-items:center}
+.records td:before{content:attr(data-label);font-weight:500;font-size:13px;color:#50637a}
+.stages{gap:6px}.stages button{min-width:0;font-size:12px;display:grid;grid-template-columns:auto 1fr;padding:9px;gap:4px;text-align:left}
+.stages b{grid-column:1/-1;margin-left:0}.stages i{width:7px;height:7px}
+}

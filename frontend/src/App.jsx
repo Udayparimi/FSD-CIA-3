@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
+  const [loading, setLoading] = useState(true);
   const [term, setTerm] = useState("");
   const [stage, setStage] = useState("");
   const [error, setError] = useState("");
@@ -40,7 +41,7 @@ function App() {
   const fetchProjects = () => {
     request("http://localhost:5000/projects")
       .then((res) => res.json())
-      .then((data) => setProjects(data)).catch(reportFailure);
+      .then((data) => setProjects(data)).catch(reportFailure).finally(() => setLoading(false));
   };
 
  
@@ -100,7 +101,8 @@ function App() {
       </header>
       {error && <p role="alert">{error} <button onClick={fetchProjects}>Retry</button></p>}
 
-      <h2>Add New Project</h2>
+      <details className="composer">
+        <summary>＋ New project</summary>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -148,11 +150,18 @@ function App() {
         />
         <button type="submit">Add Project</button>
       </form>
+      </details>
 
-      <h2>Submissions</h2>
+      <nav className="stages" aria-label="Project stage">
+        {["proposed", "ongoing", "completed"].map(key =>
+          <button key={key} type="button" aria-pressed={stage === key} onClick={() => setStage(stage === key ? "" : key)}>
+            <i className={key}/>{key} <b>{projects.filter(row => row.projectStatus === key).length}</b>
+          </button>)}
+      </nav>
+      <h2>Submission schedule</h2>
       <section className="filters">
         <input aria-label="Find projects" type="search" value={term}
-          placeholder="Find a student, title, technology or guide" onChange={e => setTerm(e.target.value)} />
+          placeholder="Student, project or guide" onChange={e => setTerm(e.target.value)} />
         <select aria-label="Filter by status" value={stage} onChange={e => setStage(e.target.value)}>
           <option value="">All stages</option><option value="proposed">Proposed</option>
           <option value="ongoing">Ongoing</option><option value="completed">Completed</option>
@@ -174,15 +183,16 @@ function App() {
           </tr>
         </thead>
         <tbody>
-          {!visible.length && <tr><td colSpan={8}>No matching projects. Check the filters or add a submission.</td></tr>}
-          {visible.map((project) => (
-            <tr key={project._id}>
-              <td>{project.studentName}</td>
-              <td>{project.registrationNumber}</td>
-              <td>{project.projectTitle}</td>
-              <td>{project.technologyUsed}</td>
-              <td>{project.guideName}</td>
-              <td>
+          {loading && <tr><td colSpan={8} role="status">Loading projects…</td></tr>}
+          {!loading && !error && !visible.length && <tr><td colSpan={8}>No matching projects. Clear the filters or add a submission.</td></tr>}
+          {[...visible].sort((a,b) => String(a.submissionDate).localeCompare(String(b.submissionDate))).map((project) => (
+            <tr key={project._id} className={project.projectStatus}>
+              <td data-label="Student">{project.studentName}</td>
+              <td data-label="Reg. number">{project.registrationNumber}</td>
+              <td data-label="Project">{project.projectTitle}</td>
+              <td data-label="Technology">{project.technologyUsed}</td>
+              <td data-label="Guide">{project.guideName}</td>
+              <td data-label="Stage">
                 <select
                   aria-label={"Status of " + project.projectTitle} value={project.projectStatus}
                   onChange={(e) =>
@@ -194,8 +204,8 @@ function App() {
                   <option value="completed">Completed</option>
                 </select>
               </td>
-              <td>{project.submissionDate}</td>
-              <td>
+              <td data-label="Submission">{project.submissionDate}</td>
+              <td data-label="Action">
                 <button onClick={() => handleDelete(project._id)}>
                   Delete
                 </button>
