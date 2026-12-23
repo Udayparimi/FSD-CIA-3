@@ -1,25 +1,19 @@
-.App {
-  font-family: Arial, sans-serif;
-  margin: 30px;
-}
-
-form {
-  margin-bottom: 30px;
-}
-
-form input,
-form select {
-  display: block;
-  margin-bottom: 10px;
-  padding: 6px;
-  width: 250px;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-
-th {
-  background-color: #eee;
-}
+* { box-sizing:border-box }
+body { margin:0; background:#f3f6fb; color:#182c45; font:15px/1.5 system-ui,sans-serif }
+.App { max-width:1200px; margin:auto; padding:clamp(16px,4vw,56px) }
+header { background:#182e49; color:white; padding:32px; border-radius:18px }
+small { color:#9ddcd3; letter-spacing:.14em; font-weight:700 }
+h1 { margin:6px 0; font-size:clamp(28px,4vw,42px); letter-spacing:-.04em }
+header p { margin:0; color:#c6d5e6 }
+h2 { font-size:19px; margin:28px 0 12px }
+form,.filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(202px,1fr)); align-items:center; gap:12px; padding:20px; background:white; border-radius:14px }
+input,select,button { font:inherit; color:inherit; border:1px solid #c4d2dd; background:white; border-radius:8px; min-width:0; padding:11px 12px }
+button { cursor:pointer; font-weight:600; color:white; background:#15635e; border-color:transparent }
+button:hover { filter:brightness(.9) }
+:focus-visible { outline:3px solid #279388; outline-offset:2px }
+.filters { border-radius:14px 14px 0 0 }
+[role=alert],td button { color:#992c3e; background:#fff1ef; padding:10px }
+.records { overflow:auto; border-radius:0 0 14px 14px }
+table { width:100%; white-space:nowrap; border-collapse:collapse; background:white; border:0 }
+td,th { text-align:left; padding:14px; border:0; border-top:1px solid #e5eaf0 }
+th { font-size:13px; background:#e9eef6; color:#475971 }
