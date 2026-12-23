@@ -1,66 +1,50 @@
-# Student Project Tracker
+# Student project tracker
 
-Manage project proposals, status changes and submission deadlines with React, Express and MongoDB.
+**Which proposals still need attention before submission?** A course coordinator can track proposed, ongoing and completed projects, find a student or guide and review submission dates against the stage counts.
 
-## Folders
+<a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Submission schedule with four projects across three stages"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Submission schedule with four projects across three stages on a phone"></a>
 
-```
-project-tracker/
-├── backend/
-│   ├── server.js       <- all backend code (Express + MongoDB)
-│   └── package.json
-└── frontend/
-    ├── index.html
-    ├── src/
-    │   ├── index.jsx    <- starts the React app
-    │   ├── App.jsx      <- form + project list (all UI code)
-    │   └── App.css
-    └── package.json
-```
+*Synthetic submissions on a local MongoDB instance · [Desktop](docs/review/desktop.webp) · [Mobile](docs/review/mobile.webp)*
 
-## How to run
+## How it works
 
-### 1. Start MongoDB
-Make sure MongoDB is installed and running on your computer (`mongod`).
+React renders the submission schedule and stage filters. Express validates project fields at `/projects`. Mongoose persists the records in MongoDB. The browser derives summary counts from the loaded projects.
 
-### 2. Run the backend
-```
+## Run locally
+
+Use Node.js 24, npm and a local MongoDB 8 instance on loopback. Start with a **fresh, dedicated database**. The commands use a POSIX shell from the repository root. On PowerShell, set the same variables in the API process environment. The example URI contains no credentials.
+
+```sh
 cd backend
 npm ci
-node server.js
+export MONGO_URI=mongodb://127.0.0.1:27017/review_fsd_cia_3
+npm start
 ```
-Starts the server at http://localhost:5000
 
-### 3. Run the frontend
-Open a new terminal:
-```
+Start the frontend in a second terminal from the repository root.
+
+```sh
 cd frontend
 npm ci
 npm start
 ```
-Open the app at http://localhost:3000
 
-## What it does
+Open `http://localhost:3000/`. The included API listens on loopback port 5000.
 
-- Fill the form and click "Add Project" to save a new project
-- All projects show up in the table below
-- Change the dropdown in the Status column to update a project's status
-- Click "Delete" to remove a project
+## Try it and verify
 
-## Local development boundary
+1. Add a fictional proposal called Campus wayfinding, choose a guide and enter a submission date.
+2. Move it to Ongoing and search by title. Verify the stage count and date, then refresh to confirm persistence.
+3. Filter for Completed. A proposal still in progress should disappear. Clear the filter and verify the row returns.
 
-This is a single-user demo. Use synthetic data. The API binds to 127.0.0.1, limits request sizes, rejects unrecognized origins and disables response caching. Use a local development server on port 3000, 4173, 5173, 5500, 8000 or 8080. Use the included frontend dev server.
+Run `npm run build` in frontend for the production bundle.
 
-Do not expose this API through a public tunnel. An origin check does not authenticate users. Keep credentials in an untracked environment file.
+## Access and recovery
 
-## Interface notes
+Use synthetic data on loopback. Development access is unauthenticated. The private HTTPS configuration supports a single trusted operator. Keep the database private. Follow the [operations guide](OPERATIONS.md) for HTTPS, secret separation, encrypted archives, restore drills and an optional backup timer. Run `python ops/test_backup.py` after installing the recovery dependencies. No live service or backup schedule is enabled by this repository.
 
-Choose a stage to filter the schedule, which sorts submissions by date. Status text accompanies the color markers. The CSS and status markers are original.
+**Next step** · Add per-guide permissions and a change history before opening access to a department.
 
-## Private operator mode
+### Media and license
 
-This project is for one trusted operator. Local development is loopback-only and uses demo data. Never expose development servers to the network.
-
-For a private installation use Node 24 and set NODE_ENV=production, SITE_ORIGIN (exact HTTPS origin without a trailing slash), MONGO_URI (dedicated storage) and OPERATOR_KEY (at least 32 random URL-safe characters) at runtime on the backend. Keep secrets out of client builds, source control, logs and screenshots.
-
-Require authentication at an HTTPS reverse proxy on the same host for every page and API. Replace any incoming X-Operator-Key with the server-side key after authenticating, send Host 127.0.0.1 to Express and preserve Origin. Disable caching and keep the backend on loopback. Serve frontend/dist and forward /projects to Express. Use Node 24 with npm ci and npm run build in frontend. Verify denied and authorized access before loading records.
+The screenshots show this project running locally. Dependencies retain their own licenses. No standalone project license is included. Ask the author before redistribution.
